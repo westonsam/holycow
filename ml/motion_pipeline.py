@@ -6,41 +6,36 @@ values are fixed illustrations from the supplied app, never health measurements.
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import time
 
+if __package__:
+    from .model_runtime import create_registry
+else:
+    from model_runtime import create_registry
+
 ROOT = Path(__file__).resolve().parent
-CACHE = ROOT / 'models' / 'motion'
 ASSETS = ROOT / 'motion-demo-assets'
-POSE_URL = 'https://huggingface.co/JunkyByte/easy_ViTPose/resolve/main/onnx/apt36k/vitpose-s-apt36k.onnx'
 SKELETON = [(0,2),(1,2),(2,3),(3,5),(5,6),(6,7),(3,8),(8,9),(9,10),(3,4),(4,11),(11,12),(12,13),(4,14),(14,15),(15,16)]
 
 
 def models():
-    CACHE.mkdir(parents=True, exist_ok=True)
-    os.environ.setdefault('YOLO_CONFIG_DIR', str(ROOT / 'work' / 'yolo-config'))
-    os.environ.setdefault('TORCH_HOME', str(CACHE))
-    from ultralytics import YOLO
-    from rtmlib import ViTPose
-    pose_path = CACHE / 'vitpose-s-apt36k.onnx'
-    if not pose_path.exists():
-        from urllib.request import urlretrieve
-        temporary = pose_path.with_suffix('.downloading')
-        print('Downloading APT-36K pose weights...', flush=True)
-        urlretrieve(POSE_URL, temporary)
-        temporary.replace(pose_path)
-    detector = YOLO(str(CACHE / 'yolo11n-seg.pt'))
-    animal = ViTPose(str(pose_path), model_input_size=(192,256), backend='onnxruntime', device='cpu', to_openpose=False)
-    return detector, animal
+    registry = create_registry(ROOT)
+    return (registry.load('yolo11n-seg', task='segmentation'),
+            registry.load('vitpose-s-apt36k', task='pose'))
 
 
 def analyze(source, output, detector=None, animal=None, confidence=.25, threshold=.3):
     import cv2
     import numpy as np
-    from motion_tracking import Tracker
-    if detector is None or animal is None:
-        detector, animal = models()
+    if __package__:
+        from .motion_tracking import Tracker
+    else:
+        from motion_tracking import Tracker
+    if detector is None:
+        detector = create_registry(ROOT).load('yolo11n-seg', task='segmentation')
+    if animal is None:
+        animal = create_registry(ROOT).load('vitpose-s-apt36k', task='pose')
     capture = cv2.VideoCapture(str(source))
     if not capture.isOpened():
         raise ValueError('Could not decode the prepared raw video')

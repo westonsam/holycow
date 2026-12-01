@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 @dataclass(frozen=True)
 class Settings:
     database: str = 'backend/state/notifications.sqlite3'
+    database_url: str = ''
     api_token: str = ''
     transport: str = 'simulator'
     recipient: str = 'simulated-rancher'
@@ -32,6 +33,7 @@ class Settings:
     def from_env(cls):
         return cls(
             database=os.getenv('HOLYCOW_NOTIFICATIONS_DB', cls.database),
+            database_url=os.getenv('HOLYCOW_DATABASE_URL', ''),
             api_token=os.getenv('HOLYCOW_NOTIFICATIONS_TOKEN', ''),
             transport=os.getenv('HOLYCOW_MESSAGING_TRANSPORT', 'simulator'),
             recipient=os.getenv('HOLYCOW_RANCHER_PHONE', 'simulated-rancher'),
@@ -83,7 +85,8 @@ class Settings:
                 raise ValueError('Twilio requires an HTTPS public backend origin')
             if not all(re.fullmatch(r'\+[1-9]\d{7,14}', number) for number in (self.recipient, self.twilio_number)):
                 raise ValueError('Set valid E.164 sender and recipient phone numbers')
-        Path(self.database).parent.mkdir(parents=True, exist_ok=True)
+        if not self.database_url:
+            Path(self.database).parent.mkdir(parents=True, exist_ok=True)
 
     @property
     def uses_llm(self):

@@ -1,5 +1,23 @@
 # Supabase verification — November 14, 2026
 
+## November 19, 2026 — hosted runtime preparation
+
+- Applied `20261119212621_hosted_runtime.sql`; eight hosted migrations now match
+  the repository. Added 15 runtime tables with RLS and FORCE RLS in the private
+  `holycow_runtime` schema, plus the private `holycow-demo` bucket.
+- Ran `tests/runtime.sql` on the hosted project. Worker reads/writes, job results
+  and review inserts passed. Feedback deletion and review rewriting were denied.
+  Runtime worker cattle access and anonymous/authenticated runtime reads were
+  denied. Checked private bucket settings, restrictive Storage guard and the
+  NOLOGIN/NOBYPASSRLS group. All fixture rows rolled back.
+- Security advisor returned no findings after the migration.
+- Public-key HTTP checks passed for both `cattle` and `holycow_runtime`: neither
+  schema is exposed through the Data API. Confirmed zero runtime fixture rows,
+  zero demo objects, zero Auth users and zero ranch organizations afterward.
+- This prepares database infrastructure only. Python store adapters, restricted
+  LOGIN/host secrets, actual media uploads, real sign-in/owner onboarding, and
+  Render deployment remain pending. See [HOSTED_BACKEND.md](HOSTED_BACKEND.md).
+
 Target: `holycow-dev` (`enlvqgssvdrigffmlqvh`), an explicitly authorized new development project in `holycow`, US West. This record supersedes the earlier design-only verification for the **Supabase variants**; the original standalone migrations were not applied.
 
 ## Passed against the hosted development database

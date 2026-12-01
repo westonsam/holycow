@@ -1,15 +1,15 @@
 import { env } from "cloudflare:workers";
 import { context, failure } from "./http";
 import { ControlError } from "./monitoring-service";
-import { requireLaptop } from "./laptop";
+import { requireBackend } from "./backend";
 
 export async function notifications(request: Request, path: string) {
   const ctx = context();
   try {
     const local = ["127.0.0.1", "localhost", "[::1]"].includes(new URL(request.url).hostname);
-    const remote = local ? null : await requireLaptop();
+    const remote = local ? null : await requireBackend();
     // Hosted access is a temporary shared demo console. Ingestion and simulation
-    // controls stay local; the laptop gateway accepts only status, evidence and demo-send.
+    // controls stay local; hosted gateways accept only status, evidence and demo-send.
     if (!local && !["status", "telegram-demo"].includes(path) && !/^video\/[A-Za-z0-9_-]{32}$/.test(path))
       throw new ControlError("INVALID_OPERATION", "This operation is only available in the local operator app.", 403);
     const read = request.method === "GET";
@@ -36,7 +36,7 @@ export async function notifications(request: Request, path: string) {
     let response: Response;
     try {
       response = await fetch(new URL(target.slice(1), base), {
-        method: request.method, body, redirect: "manual", signal: AbortSignal.timeout(15000),
+        method: request.method, body, redirect: "manual", signal: AbortSignal.timeout(90000),
         headers: { Authorization: `Bearer ${remote?.token ?? bindings.HOLYCOW_NOTIFICATIONS_TOKEN}`, ...(read ? {} : { "Content-Type": "application/json" }), ...(videoToken && request.headers.get("range") ? { Range: request.headers.get("range")! } : {}) },
       });
       if (response.status >= 300 && response.status < 400) throw new Error("Unexpected redirect");

@@ -19,10 +19,15 @@ from .store import Conflict, Store
 from .telegram_transport import TelegramReceiver
 
 
-def create_app(settings=None, start_worker=True):
+def create_app(settings=None, start_worker=True, store=None):
     settings = settings or Settings.from_env()
     settings.validate()
-    store = Store(settings)
+    if store is None:
+        if settings.database_url:
+            from .postgres import PostgresStore
+            store = PostgresStore(settings)
+        else:
+            store = Store(settings)
     worker = Worker(store)
     receiver = TelegramReceiver(store) if settings.transport == 'telegram' else None
 

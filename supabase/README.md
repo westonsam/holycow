@@ -1,5 +1,9 @@
 # Supabase development setup
 
+**November 19 update:** [Hosted backend preparation](HOSTED_BACKEND.md) records
+the applied private demo runtime schema and Storage bucket, checks, and remaining
+Python integration. The sections below describe the original cattle schema setup.
+
 Project: **holycow-dev**, organization **holycow**, region **US West (`us-west-1`)**.
 
 - [Project dashboard](https://supabase.com/dashboard/project/enlvqgssvdrigffmlqvh)

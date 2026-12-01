@@ -1,6 +1,9 @@
 ## Ignore Visual Studio temporary files, build results, and
 .env
 .env.*
+
+# Generated deployment archives and local verification artifacts
+/outputs/
 !.env.example
 .npm-cache/
 supabase/.temp/

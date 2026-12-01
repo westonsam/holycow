@@ -4,6 +4,13 @@ HolyCow is a cattle monitoring dashboard for reviewing drone observations, findi
 
 The dashboard currently uses **synthetic demo data**. Flight log also has a separate local evidence demo using actual output from the scene-specific Python pipeline, with durable SQLite reviews. See [startup and the three-minute walkthrough](DEMO.md). The Supabase development database is configured separately; real authentication and ranch ingestion remain unconnected.
 
+**Hosted demo update — November 20, 2026:** the public dashboard's flight and
+notification routes now connect to Cloud Run, with durable demo state in
+Supabase and private video storage. Prepared-results processing, reloading
+saved jobs and video seeking passed through the public dashboard without a
+laptop backend. Cloud notifications currently use the simulator; live cloud
+inference and Telegram delivery remain unverified. See [hosting](HOSTING.md).
+
 ## Features
 
 - **Herd overview:** observation summaries, alert review, herd charts, and drone status.

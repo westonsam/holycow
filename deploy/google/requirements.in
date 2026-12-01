@@ -1,0 +1,11 @@
+-r ../../backend/requirements.lock
+psycopg[binary]==3.3.9
+
+# CPU-only inference. Torch is installed separately from its official CPU index.
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+opencv-python==4.11.0.86
+ultralytics==8.4.213
+rtmlib==0.0.16
+onnxruntime==1.32.0
+imageio-ffmpeg==0.8.1

@@ -1,6 +1,32 @@
-# Public demo and laptop backend
+# Public demo hosting
 
 Dashboard: https://holycow-herd-monitor.freebream261.chatgpt.site
+
+## Cloud backend — current deployment
+
+As of November 20, 2026, the published dashboard connects permanently to Google
+Cloud Run with Supabase persistence and private Storage. It works with the
+laptop off. Cloud Run uses zero minimum instances and one maximum instance;
+the first request after inactivity can take longer while the service starts.
+
+The operator's backend smoke test passed. The public dashboard integration
+check also passed: notification status, prepared-results processing through
+Cloud Tasks, reloading the persisted result, video range requests and rejection
+of foreign-origin writes. Repeat it without sending messages using:
+
+```powershell
+node deploy/google/verify-dashboard.mjs
+```
+
+The deployment currently uses simulated notifications and local reply phrases.
+Live inference and Telegram delivery have not been verified on Cloud Run.
+The herd overview remains synthetic. See [cloud setup](deploy/google/README.md).
+
+`HOLYCOW_CLOUD_URL` and the secret `HOLYCOW_GATEWAY_TOKEN` are server-only Sites
+runtime bindings. They take precedence over laptop registration. The following
+laptop instructions apply only when neither cloud binding is configured.
+
+## Optional laptop mode
 
 The dashboard is hosted on Cloudflare through Sites and works with the laptop off.
 Its herd, map and cattle data remain synthetic demo observations. Favorites and

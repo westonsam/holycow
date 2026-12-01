@@ -1,0 +1,32 @@
+{
+  "motion/playback.mp4": {
+    "sha256": "f159c2b13fe64acb769fe55f9e040d8977bb51caa706d6cba776517bc94d6a95",
+    "size": 8614271,
+    "type": "video/mp4"
+  },
+  "motion/reference.mp4": {
+    "sha256": "9c56097503f7ae257424519f54b6b4927f9b276fdf67998002439e94b0fb78cf",
+    "size": 9733927,
+    "type": "video/mp4"
+  },
+  "motion/manifest.json": {
+    "sha256": "78841489e51c9fed761bac2610480ab675317c80470654e1f36ef9a12341ed6d",
+    "size": 432,
+    "type": "application/json"
+  },
+  "motion/prepared.json": {
+    "sha256": "2e7d88cb7e98f585eb56383e8d063d0d571242214dc30551a7ede82e59324567",
+    "size": 413782,
+    "type": "application/json"
+  },
+  "telegram/demo-scene.mp4": {
+    "sha256": "62f02ecd9462fd0d9af287d672aa5fa47127ccabd0d8e908636e5c8d2480b312",
+    "size": 8243280,
+    "type": "video/mp4"
+  },
+  "telegram/manifest.json": {
+    "sha256": "88e2a8960abe541596ff6cfbb17ca146f6f169c0019e1049033cefa5ef6f8d23",
+    "size": 310,
+    "type": "application/json"
+  }
+}
